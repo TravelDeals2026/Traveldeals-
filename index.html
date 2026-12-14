@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TravelDeals</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6fa;
+  color: #17243a;
+}
+
+header {
+  background: #123b68;
+  color: white;
+  padding: 22px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.hero {
+  padding: 40px 22px;
+  background: #dceafa;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 32px;
+}
+
+.hero p {
+  color: #53647b;
+  line-height: 1.6;
+}
+
+.container {
+  padding: 22px;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px #00000012;
+}
+
+.card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 18px;
+}
+
+button {
+  background: #123b68;
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+footer {
+  background: #123b68;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>TRAVELDEALS ✈️</header>
+
+<section class="hero">
+  <h1>Explore le monde !</h1>
+  <p>Découvre les meilleures destinations
+  et prépare ton prochain voyage.</p>
+</section>
+
+<div class="container">
+
+<h2>Nos destinations</h2>
+
+<input
+  type="text"
+  id="recherche"
+  placeholder="Rechercher une destination..."
+  style="width:90%; padding:15px; border:1px solid #ccc; border-radius:10px; font-size:16px;"
+>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=800">
+<div class="card-content">
+<h3>🇲🇦 Marrakech</h3>
+<p>Découvre les merveilles du Maroc.</p>
+<p style="color:#d4af37; font-weight:bold;">À partir de 299 €</p>
+<button onclick="ouvrirDestination('Marrakech')">
+Découvrir
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=800">
+<div class="card-content">
+<h3>🇪🇸 Barcelone</h3>
+<p>Profite du soleil espagnol.</p>
+<p style="color:#d4af37; font-weight:bold;">À partir de 199 €</p>
+<button onclick="ouvrirDestination('Barcelone')">
+Découvrir
+</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=800">
+<div class="card-content">
+<h3>🇹🇷 Istanbul</h3>
+<p>Explore la magnifique Turquie.</p>
+<p style="color:#d4af37; font-weight:bold;">À partir de 249 €</p>
+<button onclick="ouvrirDestination('Istanbul')">
+Découvrir
+</button>
+</div>
+</div>
+
+</div>
+
+<section id="details" style="display:none; padding:30px; background:#111827; color:white; border:1px solid #d4af37; border-radius:18px; margin:20px; box-shadow:0 8px 30px rgba(0,0,0,0.4);">
+
+  <button onclick="fermerDestination()" style="background:transparent; color:#d4af37; border:1px solid #d4af37; padding:10px 18px; border-radius:8px; cursor:pointer;">
+    ← Retour
+  </button>
+
+  <h2 id="titreDestination" style="color:#f5d77a; font-size:28px; margin-top:25px;"></h2>
+
+  <h3 id="destination-price" style="color:#d4af37; font-size:25px;"></h3>
+
+  <p id="descriptionDestination" style="color:#e5e7eb; line-height:1.7;"></p>
+
+  <h3 style="color:#f5d77a; margin-top:25px;">Que faire sur place ?</h3>
+
+  <ul id="activitesDestination" style="color:#e5e7eb; line-height:2;"></ul>
+
+
+<a id="hotel-link"
+   href="https://www.booking.com/"
+   target="_blank"
+   rel="noopener"
+   style="display:inline-block; background:#d4af37; color:white; padding:15px 25px; border-radius:10px; text-decoration:none; font-weight:bold; margin-top:20px;">
+   Voir les hôtels
+</a>
+
+
+</section>
+
+
+<footer>
+<p>© 2026 TravelDeals</p>
+<p>Voyage, découvre, profite.</p>
+</footer>
+
+<script>
+const recherche = document.getElementById("recherche");
+
+recherche.addEventListener("input", function() {
+
+  const texte = recherche.value.toLowerCase();
+
+  const destinations = document.querySelectorAll(".card");
+
+  destinations.forEach(function(carte) {
+
+    const contenu = carte.innerText.toLowerCase();
+
+    if (contenu.includes(texte)) {
+      carte.style.display = "block";
+    } else {
+      carte.style.display = "none";
+    }
+
+  });
+
+});
+</script>
+
+<script>
+function ouvrirDestination(nom) {
+
+  const infos = {
+    Marrakech: {
+      description: "Découvrez les souks, les palais et les magnifiques paysages du Maroc.",
+      prix: "À partir de 299 €",
+      activites: ["Visiter la place Jemaa el-Fna", "Découvrir les souks", "Visiter le jardin Majorelle"]
+    },
+
+    Barcelone: {
+      description: "Découvrez une ville espagnole entre plages, architecture et gastronomie.",
+      prix: "À partir de 199 €",
+      activites: ["Visiter la Sagrada Familia", "Profiter de la plage", "Découvrir le parc Güell"]
+    },
+
+    Istanbul: {
+      description: "Explorez une ville fascinante entre l'Europe et l'Asie.",
+      prix: "À partir de 249 €",
+      activites: ["Visiter Sainte-Sophie", "Découvrir le Grand Bazar", "Faire une croisière sur le Bosphore"]
+    }
+  };
+
+  document.getElementById("titreDestination").innerText = nom;
+document.getElementById("hotel-link").href =
+  "https://www.booking.com/searchresults.fr.html?ss=" + encodeURIComponent(nom);
+  document.getElementById("descriptionDestination").innerText = infos[nom].description;
+document.getElementById("destination-price").innerText = infos[nom].prix || "";
+  document.getElementById("activitesDestination").innerHTML =
+    infos[nom].activites.map(a => "<li>" + a + "</li>").join("");
+
+  document.getElementById("details").style.display = "block";
+
+  document.getElementById("details").scrollIntoView();
+}
+
+function fermerDestination() {
+  document.getElementById("details").style.display = "none";
+}
+document.getElementById("recherche").addEventListener("input", function() {
+  const recherche = this.value.toLowerCase().trim();
+
+  document.querySelectorAll(".container .card").forEach(card => {
+    const destination = card.innerText.toLowerCase();
+
+    card.style.display = destination.includes(recherche) ? "" : "none";
+  });
+});
+
+</script>
